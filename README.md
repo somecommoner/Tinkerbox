@@ -25,6 +25,7 @@ The game's other settings past what its options menu allows. They work like the 
 - **Camera.** Max camera zoom (up to 4).
 - **Nameplates.** Nameplate distance (up to 100 yards; waits for combat to end).
 - **Spell queue and looting.** Spell queue window and auto loot delay.
+- **Action bars.** Untick "Put new spells on action bars" to stop newly learned spells landing on your bars.
 
 ### Equipment
 

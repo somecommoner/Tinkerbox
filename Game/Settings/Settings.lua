@@ -7,6 +7,6 @@ local _, ns = ...
 ns.Module({
     key = "game",
     title = "Game settings",
-    desc = "Camera, nameplate, spell queue and looting settings past what the options menu allows."
+    desc = "Camera, nameplate, spell queue, looting and action bar settings past what the options menu allows."
         .. " Nothing changes until you move a setting, and Reset puts back the game's own.",
 })

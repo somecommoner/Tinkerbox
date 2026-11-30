@@ -27,6 +27,7 @@ Game/Settings/Settings.lua
 Game/Settings/Camera.lua
 Game/Settings/Nameplates.lua
 Game/Settings/Gameplay.lua
+Game/Settings/ActionBars.lua
 
 Game/Equipment/Equipment.lua
 Game/Equipment/Sets.lua
