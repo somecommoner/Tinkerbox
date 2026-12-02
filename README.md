@@ -46,7 +46,7 @@ Changes to the minimap.
 
 ### OneForAll
 
-- **Guild dots** (uses KinFolk). OneForAll's "Guild members" option also puts guildmates on the world map, so anyone running both add-ons showed twice. Their OneForAll dot is left out and the KinFolk one stays. Guildmates who only have OneForAll (or OpenMap) still show through OneForAll.
+- **Guild dots** (uses KinFolk). KinFolk and OneForAll both put guildmates on the world map, each only for people who run it, so anyone with both showed twice, and the two dots looked and worked differently. This shows one dot per guildmate, in the style you pick. **OneForAll style** (the default): OneForAll draws everyone (the game's party blip in class colour, overlapping dots sharing one tooltip). Guildmates only KinFolk knows about are handed to OneForAll, and KinFolk's world map dots are hidden. This only applies while OneForAll's "Guild members" option is on; KinFolk's minimap dots and zone count markers stay. **KinFolk style**: the KinFolk dot stays and OneForAll's double is left out; guildmates with only OneForAll (or OpenMap) still show through it.
 
 If a KinFolk or OneForAll update changes what these rely on, they turn themselves off and say so once in chat and on their settings page.
 

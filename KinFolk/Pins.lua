@@ -144,6 +144,14 @@ function Pins.Refilter()
     end
 end
 
+-- Every world map dot KinFolk shows, held back or not: calls fn(key, map,
+-- x, y) with the dot's kinfolkKey and the spot KinFolk drew it at.
+function Pins.EachWorldDot(fn)
+    for dot, args in pairs(KINDS.world.shown) do
+        fn(dot.kinfolkKey, args[1], args[2], args[3])
+    end
+end
+
 -- Does KinFolk have a world map dot for this name? Counted even while a
 -- filter holds it back.
 function Pins.HasWorldDot(name)
