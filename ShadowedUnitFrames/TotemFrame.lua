@@ -198,9 +198,36 @@ end)
 
 -- Events ----------------------------------------------------------------
 
--- Something can still move it without the hooks seeing (it went missing
--- mid-session on 2026-11-28 until a /reload), so it's checked again when
--- your totems change or you switch spec: back in the holder if it isn't.
+-- Something can still move it without the hooks seeing: into an unnamed
+-- hidden frame on 2026-11-28 and again on 2026-12-27, not SUF's, with no
+-- SetParent call our hook saw, and the PLAYER_TOTEM_UPDATE check didn't
+-- catch it either. So it's also checked every few seconds (one GetParent)
+-- and put back in the holder. Where it was found goes in the saved
+-- settings (lost, last 5) so the culprit can be tracked down.
+local function Describe(region)
+    if not region then
+        return "nothing"
+    end
+    local name = region.GetDebugName and region:GetDebugName() or region:GetName()
+    local up, depth = region:GetParent(), 0
+    while up and not up:GetName() and depth < 5 do
+        up, depth = up:GetParent(), depth + 1
+    end
+    return string.format("%s (shown %s, under %s)", tostring(name or "unnamed"),
+        tostring(region:IsShown()), up and up:GetName() or "no named frame")
+end
+
+local function NoteLost(totem)
+    local lost = M:Get("lost")
+    if type(lost) ~= "table" then
+        lost = {}
+    end
+    table.insert(lost, 1, date("%Y-%m-%d %H:%M:%S") .. " in " .. Describe(totem:GetParent())
+        .. (InCombatLockdown() and ", in combat" or ""))
+    lost[6] = nil
+    M:Set("lost", lost)
+end
+
 local function Recheck()
     local totem = Totem()
     if not taken or not M:IsOn() or not totem then
@@ -211,10 +238,12 @@ local function Recheck()
         if Blocked(totem) then
             WaitForCombat()
         else
+            NoteLost(totem)
             Attach(totem)
         end
     end
 end
+C_Timer.NewTicker(3, Recheck)
 
 local function Update()
     if M:IsOn() then

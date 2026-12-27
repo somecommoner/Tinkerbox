@@ -54,7 +54,7 @@ If a KinFolk or OneForAll update changes what these rely on, they turn themselve
 
 Brings back bits of the game's own unit frames that Shadowed Unit Frames hides along with them.
 
-- **Default totem bar.** SUF hides the game's player frame, and the game's totem bar (time left on each totem, right-click to destroy) goes with it. This moves the totem bar out into a frame of its own, under SUF's player frame to start with; unlock it on the settings page to drag it elsewhere. Only its parent and position change, never in combat, and switching it off puts it back.
+- **Default totem bar.** SUF hides the game's player frame, and the game's totem bar (time left on each totem, right-click to destroy) goes with it. This moves the totem bar out into a frame of its own, under SUF's player frame to start with; unlock it on the settings page to drag it elsewhere. Only its parent and position change, never in combat, and switching it off puts it back. It's checked every few seconds and put back if anything else has moved it (the last few times are kept in the saved settings, under `lost`).
 
 ### Grid2
 
